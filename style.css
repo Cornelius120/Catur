@@ -1,0 +1,243 @@
+/* CSS Variables untuk Theming */
+:root {
+  --bg-color-dark: #2c3e50;
+  --text-color-dark: #ecf0f1;
+  --board-bg-dark: #34495e;
+  --primary-accent-dark: #3498db;
+  --secondary-accent-dark: #2980b9;
+
+  --bg-color-light: #ecf0f1;
+  --text-color-light: #2c3e50;
+  --board-bg-light: #bdc3c7;
+  --primary-accent-light: #2980b9;
+  --secondary-accent-light: #3498db;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background-color: var(--bg-color-dark);
+  color: var(--text-color-dark);
+}
+
+body.light-mode {
+  background-color: var(--bg-color-light);
+  color: var(--text-color-light);
+}
+
+.game-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+#myBoard {
+  width: 90vw;
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+
+.status-container {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 250px;
+  transition: background-color 0.3s;
+}
+
+body.dark-mode .status-container {
+  background-color: var(--board-bg-dark);
+}
+body.light-mode .status-container {
+  background-color: var(--board-bg-light);
+}
+
+#status {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+#fen {
+  font-family: monospace;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  word-break: break-all;
+  margin-top: 0.5rem;
+}
+
+/* Kontrol */
+.controls-container {
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: 90vw;
+  max-width: 300px;
+  transition: background-color 0.3s;
+}
+
+body.dark-mode .controls-container {
+  background-color: var(--board-bg-dark);
+}
+body.light-mode .controls-container {
+  background-color: var(--board-bg-light);
+}
+
+h2 {
+  margin-top: 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+body.light-mode h2 {
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.control-group {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+label {
+  font-weight: bold;
+}
+
+select,
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  width: 50%;
+}
+
+select {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: inherit;
+}
+body.light-mode select {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.action-buttons button {
+  width: 100%;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#resetButton {
+  background: linear-gradient(
+    45deg,
+    var(--primary-accent-dark),
+    var(--secondary-accent-dark)
+  );
+  color: white;
+}
+body.light-mode #resetButton {
+  background: linear-gradient(
+    45deg,
+    var(--primary-accent-light),
+    var(--secondary-accent-light)
+  );
+}
+
+#undoButton {
+  background-color: #7f8c8d;
+  color: white;
+}
+
+#resetButton:hover {
+  transform: translateY(-2px);
+}
+#undoButton:hover {
+  background-color: #95a5a6;
+}
+
+/* Theme Toggle Switch */
+.theme-switcher {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+}
+input:checked + .slider {
+  background-color: var(--primary-accent-dark);
+}
+body.light-mode input:checked + .slider {
+  background-color: var(--primary-accent-light);
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+.slider.round {
+  border-radius: 34px;
+}
+.slider.round:before {
+  border-radius: 50%;
+}
